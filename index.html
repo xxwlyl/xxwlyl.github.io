@@ -80,14 +80,16 @@
     .research-list li { position: relative; padding-left: 19px; margin: 0 0 13px; font-size: 15px; }
     .research-list li::before { content: ""; position: absolute; left: 0; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: #6c939f; }
     .section-description { color: var(--muted); font-size: 13px; margin: -5px 0 24px; }
+    .publication-group + .publication-group { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .publication-group > h3 { margin-bottom: 18px; font-size: 19px; line-height: 1.35; break-after: avoid; }
     .publication { display: grid; grid-template-columns: 53px minmax(0,1fr); gap: 17px; padding: 0 0 24px; margin: 0 0 24px; border-bottom: 1px solid var(--line); }
     .publication:last-child { border: 0; margin-bottom: 0; padding-bottom: 0; }
     .publication-year { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; padding-top: 1px; }
     .publication-type { display: block; color: var(--accent); font-size: 10px; margin-top: 4px; font-weight: 600; }
     .publication-body { min-width: 0; overflow-wrap: anywhere; }
-    .publication h3 { margin-bottom: 7px; font-size: 17px; color: var(--accent); line-height: 1.5; letter-spacing: -.05px; }
-    .publication h3 a { text-decoration: none; }
-    .publication h3 a:hover { text-decoration: underline; }
+    .publication h4 { margin: 0 0 7px; font-weight: 600; font-size: 17px; color: var(--accent); line-height: 1.5; letter-spacing: -.05px; }
+    .publication h4 a { text-decoration: none; }
+    .publication h4 a:hover { text-decoration: underline; }
     .authors { color: var(--text); font-size: 13px; margin: 0 0 3px; }
     .self-author { color: var(--ink); font-weight: 600; }
     .paper-description { font-size: 13px; line-height: 1.75; margin: 10px 0 0; color: var(--text); }
@@ -146,7 +148,8 @@
       .research-list li { font-size: 14px; }
       .section { margin-bottom: 34px; }
       .publication { gap: 12px; grid-template-columns: 40px minmax(0,1fr); }
-      .publication h3 { font-size: 15px; }
+      .publication-group > h3 { font-size: 17px; }
+      .publication h4 { font-size: 15px; }
       .authors, .venue { font-size: 12px; }
       .publication-year { font-size: 11px; }
       .publication-type { font-size: 9px; }
@@ -223,89 +226,100 @@
 
       <section class="section" id="research" aria-labelledby="research-title">
         <div class="section-heading"><h2 id="research-title">Research</h2><span class="section-number" aria-hidden="true">01</span></div>
-        <p>My research focuses on <strong>computer systems</strong>, with an emphasis on operating systems, memory disaggregation, virtualization, and network interconnects.</p>
+        <p>My research focuses on <strong>computer systems</strong>, with an emphasis on operating systems, memory disaggregation, virtualization, and network interconnects. More recently, I’ve been exploring how disaggregated architectures can support LLM training and inference, particularly on supernodes.</p>
         <p>If you are interested in collaborating with me, please feel free to <a href="mailto:yilong.luo@stu.pku.edu.cn">contact me</a>.</p>
       </section>
 
       <section class="section" id="publications" aria-labelledby="publications-title">
         <div class="section-heading"><h2 id="publications-title">Publications</h2><span class="section-number" aria-hidden="true">02</span></div>
-        <article class="publication" aria-labelledby="paper-hiaf">
-          <div class="publication-year">2027<span class="publication-type">ICLR</span></div>
-          <div class="publication-body">
-            <h3 id="paper-hiaf">Hypothesis-Induced Action Fields for Object Localization in Partial Scenes</h3>
-            <p class="authors">Yu Zhang, <span class="self-author">Yilong Luo</span>, Zhou Yang, Haocheng Tang, Mingyuan Ma, Chanjuan Liu, Enqiang Zhu, Jin Xu</p>
-            <p class="venue">International Conference on Learning Representations (ICLR), 2027</p>
-            <p class="paper-description">HIAF uses visible objects to infer where a hidden object might be. It combines several spatial hypotheses to estimate the probability of a successful prediction at each location, then selects the most promising candidate.</p>
-            <div class="paper-links" aria-label="Resources for HIAF">
-              <a class="resource-link" href="https://openreview.net/pdf?id=5pamo6gDiT" target="_blank" rel="noopener noreferrer" aria-label="Read the HIAF paper (PDF, opens in a new tab)">PDF <span aria-hidden="true">↗</span></a>
-              <a class="resource-link" href="https://anonymous.4open.science/r/HIAF" target="_blank" rel="noopener noreferrer" aria-label="Source code for HIAF (opens in a new tab)">Code <span aria-hidden="true">↗</span></a>
+        <section class="publication-group" aria-labelledby="group-learning">
+          <h3 id="group-learning">Machine Learning and Graph Mining</h3>
+          <article class="publication" aria-labelledby="paper-hiaf">
+            <div class="publication-year">2027<span class="publication-type">ICLR</span></div>
+            <div class="publication-body">
+              <h4 id="paper-hiaf">Hypothesis-Induced Action Fields for Object Localization in Partial Scenes</h4>
+              <p class="authors">Yu Zhang, <span class="self-author">Yilong Luo</span>, Zhou Yang, Haocheng Tang, Mingyuan Ma, Chanjuan Liu, Enqiang Zhu, Jin Xu</p>
+              <p class="venue">International Conference on Learning Representations (ICLR), 2027</p>
+              <p class="paper-description">HIAF uses visible objects to infer where a hidden object might be. It combines several spatial hypotheses to estimate the probability of a successful prediction at each location, then selects the most promising candidate.</p>
+              <div class="paper-links" aria-label="Resources for HIAF">
+                <a class="resource-link" href="https://openreview.net/pdf?id=5pamo6gDiT" target="_blank" rel="noopener noreferrer" aria-label="Read the HIAF paper (PDF, opens in a new tab)">PDF <span aria-hidden="true">↗</span></a>
+                <a class="resource-link" href="https://anonymous.4open.science/r/HIAF" target="_blank" rel="noopener noreferrer" aria-label="Source code for HIAF (opens in a new tab)">Code <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
-          </div>
-        </article>
-        <article class="publication" aria-labelledby="paper-indexserve">
-          <div class="publication-year">2027<span class="publication-type">ICLR</span></div>
-          <div class="publication-body">
-            <h3 id="paper-indexserve">IndexServe: Disaggregating the Indexer as a Service for Sparse-Attention LLM Serving</h3>
-            <p class="authors">Yuzheng Wang, <span class="self-author">Yilong Luo</span>, Junhao Hu, Tiancheng Hu, Wenbo Wu, Wenpin Jiao, Zhongzhe Hu, Tao Xie</p>
-            <p class="venue">International Conference on Learning Representations (ICLR), 2027</p>
-            <p class="paper-description">IndexServe moves index storage and token selection from individual LLM decoders to a shared service. This frees accelerator memory for larger batches during long-context inference while preserving the model’s token selection rule.</p>
-            <div class="paper-links" aria-label="Resources for IndexServe">
-              <a class="resource-link" href="https://arxiv.org/pdf/2611.41127" target="_blank" rel="noopener noreferrer" aria-label="Read the IndexServe paper (PDF, opens in a new tab)">PDF <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="publication" aria-labelledby="paper-c3">
+            <div class="publication-year">2026<span class="publication-type">SIGIR</span></div>
+            <div class="publication-body">
+              <h4 id="paper-c3">Cohesive Group Discovery in Interaction Graphs under Explicit Density Constraints</h4>
+              <p class="authors">Yu Zhang, <span class="self-author">Yilong Luo</span>, Mingyuan Ma, Yao Chen, Enqiang Zhu, Jin Xu, Chanjuan Liu</p>
+              <p class="venue">ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR), 2026</p>
+              <p class="paper-description">A framework leveraging adaptive energy diffusion and conductance-based extraction to discover maximum γ-quasi-cliques under explicit density constraints in interaction graphs.</p>
+              <div class="paper-links" aria-label="Resources for Cohesive Group Discovery in Interaction Graphs under Explicit Density Constraints">
+                <a class="resource-link" href="https://arxiv.org/abs/2508.04174" target="_blank" rel="noopener noreferrer" aria-label="Read paper: Cohesive Group Discovery in Interaction Graphs under Explicit Density Constraints (opens in a new tab)">Paper <span aria-hidden="true">↗</span></a>
+                <a class="resource-link" href="https://github.com/BiscuitZhang/EDQC" target="_blank" rel="noopener noreferrer" aria-label="Source code for Cohesive Group Discovery in Interaction Graphs under Explicit Density Constraints (opens in a new tab)">Code <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
-          </div>
-        </article>
-        <article class="publication" aria-labelledby="paper-c1">
-          <div class="publication-year">2026<span class="publication-type">ATC</span></div>
-          <div class="publication-body">
-            <h3 id="paper-c1">Chameleon: Adaptive Memory Overcommitment for Disaggregated Virtual Machines</h3>
-            <p class="authors"><span class="self-author">Yilong Luo</span>, Yulong Zhang, Siyuan Xu, Siyi Zhang, Yanwen Xia, Mingyu Wu, Diyu Zhou, Tao Xie, Chenxi Wang</p>
-            <p class="venue">ACM SIGOPS Annual Technical Conference (ATC), 2026</p>
-            <p class="paper-description">An adaptive memory overcommitment framework for disaggregated VMs that dynamically adjusts page-management granularity to runtime access skewness and defers and batches EPT invalidations, exposing cold memory hidden in huge pages while preserving translation locality and swap efficiency.</p>
-            <div class="paper-links" aria-label="Resources for Chameleon">
-              <a class="resource-link" href="assets/chameleon-atc26.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read the Chameleon paper (PDF, opens in a new tab)">PDF <span aria-hidden="true">↗</span></a>
-              <a class="resource-link" href="https://github.com/ICTPLSys/Chameleon-ATC" target="_blank" rel="noopener noreferrer" aria-label="Source code for Chameleon (opens in a new tab)">Code <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="publication" aria-labelledby="paper-c4">
+            <div class="publication-year">2025<span class="publication-type">BIBM</span></div>
+            <div class="publication-body">
+              <h4 id="paper-c4">ComGAT-PPIS: A Community-Augmented Graph Attention Network for Protein-Protein Interaction Site Prediction</h4>
+              <p class="authors">Yu Zhang, Qiqi Bao, <span class="self-author">Yilong Luo</span>, Zhoupeng Li, Mingyuan Ma, Enqiang Zhu, Jin Xu</p>
+              <p class="venue">IEEE International Conference on Bioinformatics and Biomedicine (BIBM), 2025</p>
+              <p class="paper-description">A hierarchical graph attention network integrating residue-level and meso-scale community representations via Louvain-based community detection and gated fusion for protein-protein interaction site prediction.</p>
+              <div class="paper-links" aria-label="Resources for ComGAT-PPIS: A Community-Augmented Graph Attention Network for Protein-Protein Interaction Site Prediction">
+                <a class="resource-link" href="https://doi.org/10.1109/BIBM66473.2025.11356363" target="_blank" rel="noopener noreferrer" aria-label="Read paper: ComGAT-PPIS: A Community-Augmented Graph Attention Network for Protein-Protein Interaction Site Prediction (opens in a new tab)">Paper <span aria-hidden="true">↗</span></a>
+                <a class="resource-link" href="https://github.com/BiscuitZhang/ComGAT" target="_blank" rel="noopener noreferrer" aria-label="Source code for ComGAT-PPIS: A Community-Augmented Graph Attention Network for Protein-Protein Interaction Site Prediction (opens in a new tab)">Code <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
-          </div>
-        </article>
-        <article class="publication" aria-labelledby="paper-c2">
-          <div class="publication-year">2026<span class="publication-type">OSDI</span></div>
-          <div class="publication-body">
-            <h3 id="paper-c2">Blowfish: Elastic Virtual Machine Memory for Disaggregated Memory</h3>
-            <p class="authors">Yulong Zhang, <span class="self-author">Yilong Luo</span>, Diyu Zhou, Quan Chen, Quanxi Li, Mosong Zhou, Lei Zhu, Senbo Fu, Qian Peng, Huimin Cui, Xiaobing Feng, Tao Xie, Chenxi Wang</p>
-            <p class="venue">USENIX Symposium on Operating Systems Design and Implementation (OSDI), 2026</p>
-            <p class="paper-description">A paravirtualized memory overcommitment framework for disaggregated memory that enables μs-scale cold memory reclamation and restoration via guest-level THP-aware hotness tracking and host-level EPT-only reclamation, bypassing costly guest page table and I/O page table modifications.</p>
-            <div class="paper-links" aria-label="Resources for Blowfish: Elastic Virtual Machine Memory for Disaggregated Memory">
-              <a class="resource-link" href="https://www.usenix.org/conference/osdi26/presentation/zhang-yulong" target="_blank" rel="noopener noreferrer" aria-label="Read paper: Blowfish: Elastic Virtual Machine Memory for Disaggregated Memory (opens in a new tab)">Paper <span aria-hidden="true">↗</span></a>
-              <a class="resource-link" href="https://github.com/ICTPLSys/Blowfish" target="_blank" rel="noopener noreferrer" aria-label="Source code for Blowfish: Elastic Virtual Machine Memory for Disaggregated Memory (opens in a new tab)">Code <span aria-hidden="true">↗</span></a>
+          </article>
+        </section>
+
+        <section class="publication-group" aria-labelledby="group-memory">
+          <h3 id="group-memory">Memory Disaggregation and Virtualization</h3>
+          <article class="publication" aria-labelledby="paper-c1">
+            <div class="publication-year">2026<span class="publication-type">ATC</span></div>
+            <div class="publication-body">
+              <h4 id="paper-c1">Chameleon: Adaptive Memory Overcommitment for Disaggregated Virtual Machines</h4>
+              <p class="authors"><span class="self-author">Yilong Luo</span>, Yulong Zhang, Siyuan Xu, Siyi Zhang, Yanwen Xia, Mingyu Wu, Diyu Zhou, Tao Xie, Chenxi Wang</p>
+              <p class="venue">ACM SIGOPS Annual Technical Conference (ATC), 2026</p>
+              <p class="paper-description">An adaptive memory overcommitment framework for disaggregated VMs that dynamically adjusts page-management granularity to runtime access skewness and defers and batches EPT invalidations, exposing cold memory hidden in huge pages while preserving translation locality and swap efficiency.</p>
+              <div class="paper-links" aria-label="Resources for Chameleon">
+                <a class="resource-link" href="assets/chameleon-atc26.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read the Chameleon paper (PDF, opens in a new tab)">PDF <span aria-hidden="true">↗</span></a>
+                <a class="resource-link" href="https://github.com/ICTPLSys/Chameleon-ATC" target="_blank" rel="noopener noreferrer" aria-label="Source code for Chameleon (opens in a new tab)">Code <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
-          </div>
-        </article>
-        <article class="publication" aria-labelledby="paper-c3">
-          <div class="publication-year">2026<span class="publication-type">SIGIR</span></div>
-          <div class="publication-body">
-            <h3 id="paper-c3">Cohesive Group Discovery in Interaction Graphs under Explicit Density Constraints</h3>
-            <p class="authors">Yu Zhang, <span class="self-author">Yilong Luo</span>, Mingyuan Ma, Yao Chen, Enqiang Zhu, Jin Xu, Chanjuan Liu</p>
-            <p class="venue">ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR), 2026</p>
-            <p class="paper-description">A framework leveraging adaptive energy diffusion and conductance-based extraction to discover maximum γ-quasi-cliques under explicit density constraints in interaction graphs.</p>
-            <div class="paper-links" aria-label="Resources for Cohesive Group Discovery in Interaction Graphs under Explicit Density Constraints">
-              <a class="resource-link" href="https://arxiv.org/abs/2508.04174" target="_blank" rel="noopener noreferrer" aria-label="Read paper: Cohesive Group Discovery in Interaction Graphs under Explicit Density Constraints (opens in a new tab)">Paper <span aria-hidden="true">↗</span></a>
-              <a class="resource-link" href="https://github.com/BiscuitZhang/EDQC" target="_blank" rel="noopener noreferrer" aria-label="Source code for Cohesive Group Discovery in Interaction Graphs under Explicit Density Constraints (opens in a new tab)">Code <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="publication" aria-labelledby="paper-c2">
+            <div class="publication-year">2026<span class="publication-type">OSDI</span></div>
+            <div class="publication-body">
+              <h4 id="paper-c2">Blowfish: Elastic Virtual Machine Memory for Disaggregated Memory</h4>
+              <p class="authors">Yulong Zhang, <span class="self-author">Yilong Luo</span>, Diyu Zhou, Quan Chen, Quanxi Li, Mosong Zhou, Lei Zhu, Senbo Fu, Qian Peng, Huimin Cui, Xiaobing Feng, Tao Xie, Chenxi Wang</p>
+              <p class="venue">USENIX Symposium on Operating Systems Design and Implementation (OSDI), 2026</p>
+              <p class="paper-description">A paravirtualized memory overcommitment framework for disaggregated memory that enables μs-scale cold memory reclamation and restoration via guest-level THP-aware hotness tracking and host-level EPT-only reclamation, bypassing costly guest page table and I/O page table modifications.</p>
+              <div class="paper-links" aria-label="Resources for Blowfish: Elastic Virtual Machine Memory for Disaggregated Memory">
+                <a class="resource-link" href="https://www.usenix.org/conference/osdi26/presentation/zhang-yulong" target="_blank" rel="noopener noreferrer" aria-label="Read paper: Blowfish: Elastic Virtual Machine Memory for Disaggregated Memory (opens in a new tab)">Paper <span aria-hidden="true">↗</span></a>
+                <a class="resource-link" href="https://github.com/ICTPLSys/Blowfish" target="_blank" rel="noopener noreferrer" aria-label="Source code for Blowfish: Elastic Virtual Machine Memory for Disaggregated Memory (opens in a new tab)">Code <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
-          </div>
-        </article>
-        <article class="publication" aria-labelledby="paper-c4">
-          <div class="publication-year">2025<span class="publication-type">BIBM</span></div>
-          <div class="publication-body">
-            <h3 id="paper-c4">ComGAT-PPIS: A Community-Augmented Graph Attention Network for Protein-Protein Interaction Site Prediction</h3>
-            <p class="authors">Yu Zhang, Qiqi Bao, <span class="self-author">Yilong Luo</span>, Zhoupeng Li, Mingyuan Ma, Enqiang Zhu, Jin Xu</p>
-            <p class="venue">IEEE International Conference on Bioinformatics and Biomedicine (BIBM), 2025</p>
-            <p class="paper-description">A hierarchical graph attention network integrating residue-level and meso-scale community representations via Louvain-based community detection and gated fusion for protein-protein interaction site prediction.</p>
-            <div class="paper-links" aria-label="Resources for ComGAT-PPIS: A Community-Augmented Graph Attention Network for Protein-Protein Interaction Site Prediction">
-              <a class="resource-link" href="https://doi.org/10.1109/BIBM66473.2025.11356363" target="_blank" rel="noopener noreferrer" aria-label="Read paper: ComGAT-PPIS: A Community-Augmented Graph Attention Network for Protein-Protein Interaction Site Prediction (opens in a new tab)">Paper <span aria-hidden="true">↗</span></a>
-              <a class="resource-link" href="https://github.com/BiscuitZhang/ComGAT" target="_blank" rel="noopener noreferrer" aria-label="Source code for ComGAT-PPIS: A Community-Augmented Graph Attention Network for Protein-Protein Interaction Site Prediction (opens in a new tab)">Code <span aria-hidden="true">↗</span></a>
+          </article>
+        </section>
+
+        <section class="publication-group" aria-labelledby="group-llm">
+          <h3 id="group-llm">LLM Systems</h3>
+          <article class="publication" aria-labelledby="paper-indexserve">
+            <div class="publication-year">2027<span class="publication-type">ICLR</span></div>
+            <div class="publication-body">
+              <h4 id="paper-indexserve">IndexServe: Disaggregating the Indexer as a Service for Sparse-Attention LLM Serving</h4>
+              <p class="authors">Yuzheng Wang, <span class="self-author">Yilong Luo</span>, Junhao Hu, Tiancheng Hu, Wenbo Wu, Wenpin Jiao, Zhongzhe Hu, Tao Xie</p>
+              <p class="venue">International Conference on Learning Representations (ICLR), 2027</p>
+              <p class="paper-description">IndexServe moves index storage and token selection from individual LLM decoders to a shared service. This frees accelerator memory for larger batches during long-context inference while preserving the model’s token selection rule.</p>
+              <div class="paper-links" aria-label="Resources for IndexServe">
+                <a class="resource-link" href="https://arxiv.org/pdf/2611.41127" target="_blank" rel="noopener noreferrer" aria-label="Read the IndexServe paper (PDF, opens in a new tab)">PDF <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+        </section>
       </section>
 
       <section class="section" id="education" aria-labelledby="education-title">
