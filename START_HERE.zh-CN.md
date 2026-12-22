@@ -16,6 +16,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 - `index.html`：个人简介、研究方向、论文及教育经历。
 - `assets/profile.jpg`：正脸毕业照原图；圆形取景通过首页 CSS 控制。
+- `assets/chameleon-atc26.pdf`：Chameleon 的 ATC 2026 定稿，来自最终提交包。
 - `robots.txt`：允许搜索引擎抓取，并提供站点地图地址。
 - `sitemap.xml`：列出首页的正式地址。
 - `sitemap.txt`：同一首页地址的纯文本地图，供 Search Console 排查地图抓取问题时单独提交。
@@ -31,9 +32,9 @@ About、Research、Publications 和 Education 都在同一页。启用 JavaScrip
 
 ## 后续修改
 
-修改姓名、教育或论文时，更新 `index.html` 中对应内容。Blowfish、SIGIR 2026 的 EDQC 和 ComGAT-PPIS 均提供已核实的 Paper、Code 链接；Chameleon 暂不添加资源链接。Paper 指向出版社页面或公开预印本，Code 指向对应的作者代码仓库。BibTeX 展示和复制功能已移除。
+修改姓名、教育或论文时，更新 `index.html` 中对应内容。HIAF 和 IndexServe 的 PDF 分别指向 OpenReview 和 arXiv，Chameleon 使用站内 PDF。Code 指向论文对应的代码仓库。IndexServe 暂用 Request code 邮件链接，公开发布代码后可替换为仓库地址。
 
-个人简介、研究、论文和教育经历统一展示在首页。已按用户要求移除重复的独立 CV 页面及入口；原始 CV 仅作为资料来源，当前网站没有提供 PDF 附件。
+个人简介、研究、论文和教育经历统一展示在首页。原始 CV 仅作为资料来源，不放入网站。
 
 已按用户要求开放搜索收录：首页使用 `index, follow`，`robots.txt` 允许抓取，`sitemap.xml` 仅列出首页。canonical 使用正式地址 `https://xxwlyl.github.io/`。这些设置允许抓取和收录，不保证立即出现在搜索结果中。
 
