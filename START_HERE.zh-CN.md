@@ -32,7 +32,7 @@ About、Research、Publications 和 Education 都在同一页。启用 JavaScrip
 
 ## 后续修改
 
-修改姓名、教育或论文时，更新 `index.html` 中对应内容。HIAF 和 IndexServe 的 PDF 分别指向 OpenReview 和 arXiv，Chameleon 使用站内 PDF。IndexServe 仅显示 PDF 链接。其他论文的 Code 链接指向对应的代码仓库。
+修改姓名、教育或论文时，更新 `index.html` 中对应内容。HIAF 和 IndexServe 的 PDF 分别指向 OpenReview 和 arXiv，Chameleon 的 Paper 链接指向 ACM Digital Library 的论文详情页。IndexServe 仅显示 PDF 链接。其他论文的 Code 链接指向对应的代码仓库。
 
 个人简介、研究、论文和教育经历统一展示在首页。原始 CV 仅作为资料来源，不放入网站。
 
